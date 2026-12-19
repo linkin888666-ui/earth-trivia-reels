@@ -54,7 +54,9 @@ def fit(mob, maxw):
 
 
 def wrap_lines(s, maxlen):
-    """中文每行最多 maxlen 字；英文以單字換行。"""
+    """中文每行最多 maxlen 字；英文以單字換行；字串裡的 \\n 會強制換行。"""
+    if '\n' in s:
+        return [l for part in s.split('\n') for l in wrap_lines(part, maxlen)]
     if all(ord(c) < 0x2000 for c in s):
         words, lines, cur = s.split(), [], ''
         for w in words:

@@ -38,3 +38,4 @@ manim -qh demo_qubit.py QubitDemo   # 1080x1920 正式輸出
 | 日期 | 主題 | 資料夾 |
 |---|---|---|
 | 2026-12-19 | 量子電腦是什麼？ | episodes/2026-12-19-quantum |
+| 2026-12-20 | 抗量子新鎖是什麼？（manim） | episodes/2026-12-20-pqc |

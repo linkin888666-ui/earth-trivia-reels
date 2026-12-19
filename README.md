@@ -1,0 +1,26 @@
+# 地球冷知識訓練家 Earth Trivia Trainer
+
+YouTube 頻道「皇后炸彈」（@somedaystopcry）的科普 Shorts 動畫程式。
+
+## 頻道規則
+- 9:16 直式，約 45–55 秒，10 歲也聽得懂
+- 小質貼紙風（原創吉祥物：橘色圓粒子＋紫色軌道環）
+- 大標題、中英雙字幕、原創背景音樂，**不配音**
+- 片尾與說明欄都加「影片為簡化說明」，說明欄附來源
+- 不畫真人漫畫像、不用任何既有卡通角色、不放新聞照片
+- 由 Buffer 排程發到 YouTube（每 24 小時限一則）
+
+## 用法
+```bash
+pip install --break-system-packages cairocffi soundfile numpy
+python3 music.py 51                       # 產生 music.wav（秒數）
+cd episodes/2026-12-19-quantum
+python3 qc.py still 2.5 20 45             # 先看幾張畫格
+python3 qc.py video                       # 輸出 qc_silent.mp4
+ffmpeg -i qc_silent.mp4 -i ../../music.wav -map 0:v -map 1:a -c:v copy -c:a aac -shortest out.mp4
+```
+
+## 集數
+| 日期 | 主題 | 資料夾 |
+|---|---|---|
+| 2026-12-19 | 量子電腦是什麼？ | episodes/2026-12-19-quantum |

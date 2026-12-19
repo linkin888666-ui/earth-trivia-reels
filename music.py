@@ -66,5 +66,5 @@ fi, fo = int(0.5*SR), int(2.5*SR)
 fade[:fi] = np.linspace(0, 1, fi); fade[-fo:] = np.linspace(1, 0, fo)
 out *= fade[:, None]
 out = out / np.abs(out).max() * 0.6
-sf.write('/home/claude/reel/music.wav', out, SR)
+sf.write('music.wav', out, SR)
 print('ok', DUR)

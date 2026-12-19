@@ -20,6 +20,20 @@ python3 qc.py video                       # 輸出 qc_silent.mp4
 ffmpeg -i qc_silent.mp4 -i ../../music.wav -map 0:v -map 1:a -c:v copy -c:a aac -shortest out.mp4
 ```
 
+## Manim 套件（manim_kit/）
+需要較精緻的科學圖解時改用 [Manim Community](https://github.com/ManimCommunity/manim)。
+`trivia_style.py` 已設定好 9:16 畫面、小質、紫色標題、中英字幕（只用 Text，不需要 LaTeX）。
+
+```bash
+apt-get install -y libpango1.0-dev pkg-config   # Linux 首次安裝
+pip install --break-system-packages manim
+cd manim_kit
+manim -ql demo_qubit.py QubitDemo   # 低畫質快速預覽
+manim -qh demo_qubit.py QubitDemo   # 1080x1920 正式輸出
+```
+
+新集數寫法：繼承 `TriviaScene`，設定 `TITLE_ZH`／`TITLE_EN`，在 `build()` 裡畫圖，用 `self.say(中文, English)` 換字幕。
+
 ## 集數
 | 日期 | 主題 | 資料夾 |
 |---|---|---|

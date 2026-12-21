@@ -44,6 +44,12 @@ def hat():
 
 chords = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]]
 bass = [36, 33, 29, 31]
+if len(sys.argv) > 2 and sys.argv[2] == 'winter':  # 冬日版：F-G-Em-Am，高八度鈴聲
+    chords = [[53, 57, 60, 64], [55, 59, 62, 67], [52, 55, 59, 62], [57, 60, 64, 67]]
+    bass = [29, 31, 28, 33]
+    BELL = 12
+else:
+    BELL = 0
 bar = 4 * beat
 t0, k = 0.0, 0
 while t0 < DUR:
@@ -53,6 +59,8 @@ while t0 < DUR:
     add(pluck(bass[k % 4], 1.2, 0.5), t0 + 2*beat, 0.5, 0.25)
     arp = [c[0]+12, c[1]+12, c[2]+12, c[3]+12, c[2]+12, c[1]+12, c[0]+12, c[2]+12]
     for j, m in enumerate(arp):
+        if BELL and j % 2 == 0:
+            add(pluck(m + BELL, 0.9, 0.35), t0 + j*beat/2, 0.7, 0.07)
         add(pluck(m, 0.5, 0.18), t0 + j*beat/2, 0.3 + 0.4*(j % 2), 0.16)
     if k >= 1:  # 第二小節開始加鼓
         for b in range(4):

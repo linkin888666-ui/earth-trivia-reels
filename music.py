@@ -48,6 +48,10 @@ if len(sys.argv) > 2 and sys.argv[2] == 'winter':  # 冬日版：F-G-Em-Am，高
     chords = [[53, 57, 60, 64], [55, 59, 62, 67], [52, 55, 59, 62], [57, 60, 64, 67]]
     bass = [29, 31, 28, 33]
     BELL = 12
+elif len(sys.argv) > 2 and sys.argv[2] == 'ice':  # 冰晶版：Am-F-C-G，高八度鈴聲
+    chords = [[57, 60, 64, 67], [53, 57, 60, 64], [60, 64, 67, 71], [55, 59, 62, 67]]
+    bass = [33, 29, 36, 31]
+    BELL = 12
 else:
     BELL = 0
 bar = 4 * beat

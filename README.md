@@ -41,3 +41,4 @@ manim -qh demo_qubit.py QubitDemo   # 1080x1920 正式輸出
 | 2026-12-20 | 抗量子新鎖是什麼？（manim） | episodes/2026-12-20-pqc |
 | 2026-12-21 | 冬至為什麼白天最短？（manim，配樂用 `music.py 52.5 winter`） | episodes/2026-12-21-solstice |
 | 2026-12-22 | 世界上最冷可以多冷？（manim，配樂用 `music.py 52.5 ice`） | episodes/2026-12-22-absolute-zero |
+| 2026-12-23 | 今年最大的月亮為什麼變大？（manim，慢板配樂用 `music.py 52.5 moon`） | episodes/2026-12-23-supermoon |

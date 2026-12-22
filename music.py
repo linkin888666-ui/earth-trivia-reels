@@ -1,8 +1,10 @@
-"""原創背景音樂：輕快 lo-fi，C-Am-F-G，96 BPM，約 52 秒"""
+"""原創背景音樂：預設輕快 lo-fi，C-Am-F-G，96 BPM，約 52 秒
+第二個參數選版本：winter、ice（96 BPM 有鼓）、moon（64 BPM 慢板、無鼓）"""
 import numpy as np, soundfile as sf, sys
 SR = 44100
 DUR = float(sys.argv[1]) if len(sys.argv) > 1 else 52.0
-BPM = 96
+SLOW = len(sys.argv) > 2 and sys.argv[2] == 'moon'  # 月光版：慢板、無鼓
+BPM = 64 if SLOW else 96
 beat = 60 / BPM
 n = int(SR * DUR)
 out = np.zeros((n, 2))
@@ -52,12 +54,23 @@ elif len(sys.argv) > 2 and sys.argv[2] == 'ice':  # 冰晶版：Am-F-C-G，高�
     chords = [[57, 60, 64, 67], [53, 57, 60, 64], [60, 64, 67, 71], [55, 59, 62, 67]]
     bass = [33, 29, 36, 31]
     BELL = 12
+elif SLOW:  # 月光版：Cmaj7-Am7-Fmaj7-G，慢板音樂盒
+    BELL = 12
 else:
     BELL = 0
 bar = 4 * beat
 t0, k = 0.0, 0
 while t0 < DUR:
     c = chords[k % 4]
+    if SLOW:  # 長音墊底，一拍一個音，尾音拉長
+        add(pad(c, bar + 0.4), t0, 0.5, 0.13)
+        add(pluck(bass[k % 4] + 12, 3.0, 1.2), t0, 0.5, 0.22)
+        for j, m in enumerate([c[0], c[2], c[3], c[1]]):
+            add(pluck(m + 12, 2.2, 0.7), t0 + j*beat, 0.35 + 0.3*(j % 2), 0.15)
+        if k % 2:  # 每兩小節一聲高音鈴
+            add(pluck(c[2] + 12 + BELL, 2.5, 0.8), t0 + 2*beat, 0.65, 0.05)
+        t0 += bar; k += 1
+        continue
     add(pad(c, bar), t0, 0.5, 0.10)
     add(pluck(bass[k % 4], 1.2, 0.5), t0, 0.5, 0.35)
     add(pluck(bass[k % 4], 1.2, 0.5), t0 + 2*beat, 0.5, 0.25)

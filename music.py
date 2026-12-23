@@ -1,10 +1,10 @@
 """原創背景音樂：預設輕快 lo-fi，C-Am-F-G，96 BPM，約 52 秒
-第二個參數選版本：winter、ice（96 BPM 有鼓）、moon（64 BPM 慢板、無鼓）"""
+第二個參數選版本：winter、ice（96 BPM 有鼓）、moon（64 BPM 慢板、無鼓）、light（112 BPM 輕快）"""
 import numpy as np, soundfile as sf, sys
 SR = 44100
 DUR = float(sys.argv[1]) if len(sys.argv) > 1 else 52.0
 SLOW = len(sys.argv) > 2 and sys.argv[2] == 'moon'  # 月光版：慢板、無鼓
-BPM = 64 if SLOW else 96
+BPM = 64 if SLOW else 112 if 'light' in sys.argv[2:] else 96
 beat = 60 / BPM
 n = int(SR * DUR)
 out = np.zeros((n, 2))
@@ -53,6 +53,10 @@ if len(sys.argv) > 2 and sys.argv[2] == 'winter':  # 冬日版：F-G-Em-Am，高
 elif len(sys.argv) > 2 and sys.argv[2] == 'ice':  # 冰晶版：Am-F-C-G，高八度鈴聲
     chords = [[57, 60, 64, 67], [53, 57, 60, 64], [60, 64, 67, 71], [55, 59, 62, 67]]
     bass = [33, 29, 36, 31]
+    BELL = 12
+elif 'light' in sys.argv[2:]:  # 光速版：Dm-Bb-F-C，高八度鈴聲
+    chords = [[50, 57, 60, 65], [53, 58, 62, 65], [53, 57, 60, 64], [55, 60, 64, 67]]
+    bass = [26, 34, 29, 36]
     BELL = 12
 elif SLOW:  # 月光版：Cmaj7-Am7-Fmaj7-G，慢板音樂盒
     BELL = 12

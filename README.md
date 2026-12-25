@@ -33,6 +33,7 @@ manim -qh demo_qubit.py QubitDemo   # 1080x1920 正式輸出
 ```
 
 新集數寫法：繼承 `TriviaScene`，設定 `TITLE_ZH`／`TITLE_EN`，在 `build()` 裡畫圖，用 `self.say(中文, English)` 換字幕。
+想要第 1 格就有完整畫面（建議），改繼承 `EpisodeScene`，用 `say(中文, English, 圖)`、`clear_stage()`、`until(秒)` 排時間，範例見 episodes/2026-12-26-goosebumps。
 
 ## 集數
 | 日期 | 主題 | 資料夾 |
@@ -44,3 +45,4 @@ manim -qh demo_qubit.py QubitDemo   # 1080x1920 正式輸出
 | 2026-12-23 | 今年最大的月亮為什麼變大？（manim，慢板配樂用 `music.py 52.5 moon`） | episodes/2026-12-23-supermoon |
 | 2026-12-24 | 為什麼不能比光快？（manim，配樂用 `music.py 52.5 light`） | episodes/2026-12-24-light-speed |
 | 2026-12-25 | 寒流是從哪裡來的？（manim，慢板配樂用 `music.py 52.5 cold`） | episodes/2026-12-25-cold-surge |
+| 2026-12-26 | 為什麼會起雞皮疙瘩？（manim，慢板配樂用 `music.py 52.5 moon`） | episodes/2026-12-26-goosebumps |

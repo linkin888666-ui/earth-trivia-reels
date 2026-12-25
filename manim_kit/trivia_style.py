@@ -133,3 +133,68 @@ class TriviaScene(Scene):
 
     def build(self):
         pass
+
+
+# ---------- 常用小圖 ----------
+def card(w, h, col, r=0.35):
+    return VGroup(*sticker(RoundedRectangle(corner_radius=r, width=w, height=h), col, 0.05))
+
+
+def pill(text, col, size=42, tcol=WHITE):
+    """圓角標籤。"""
+    t = zh(text, size, tcol)
+    bg = card(t.width + 0.6, t.height + 0.42, col, 0.22)
+    return VGroup(bg, t.move_to(bg))
+
+
+def heat(p, h=0.8, col=RED):
+    """往上的彎彎熱氣箭頭。"""
+    ys = np.linspace(0, h, 14)
+    ln = VMobject().set_points_smoothly([p + np.array([0.09 * np.sin(y / h * TAU), y, 0]) for y in ys]).set_stroke(col, 8)
+    tip = Triangle().scale(0.15).set_fill(col, 1).set_stroke(width=0).move_to(p + UP * (h + 0.08))
+    return VGroup(ln, tip)
+
+
+class EpisodeScene(TriviaScene):
+    """新集數用的基底：第 1 格就有背景、標題、主圖和第一句字幕（不做進場動畫）。
+    SKY = (上, 下) 背景色；SPECKLE 是背景小白點的亂數種子，None 就不畫。"""
+    SKY = ('#D9F0FF', '#FFF4D6')
+    SPECKLE = None
+    leaving = None
+
+    def construct(self):
+        self.sub = None
+        self.add(Rectangle(width=9, height=16).set_fill(color=[self.SKY[1], self.SKY[0]], opacity=1).set_stroke(width=0).set_sheen_direction(UP))
+        if self.SPECKLE is not None:
+            rng = np.random.default_rng(self.SPECKLE)
+            self.add(VGroup(*[Dot([rng.uniform(-4.4, 4.4), rng.uniform(-7.4, 7.8), 0], radius=rng.uniform(0.03, 0.09), color=WHITE)
+                              for _ in range(60)]))
+        self.title = title_card(self.TITLE_ZH, self.TITLE_EN)
+        self.add(self.title, zh('地球冷知識訓練家', 30, '#6E6880').to_edge(DOWN, buff=0.2))
+        self.build()
+
+    def until(self, t):
+        """等到影片的第 t 秒。"""
+        left = t - self.renderer.time
+        if left > 0.04:
+            self.wait(left)
+
+    def clear_stage(self, *mobs):
+        """記下要收掉的圖，下一次 say() 時和舊字幕一起淡出，避免空白畫面。"""
+        for m in mobs:
+            m.clear_updaters()
+        self.leaving = VGroup(*mobs)
+
+    def say(self, zh_s, en_s, *enter):
+        """換字幕；enter 是要同時進場的圖。第一次直接放上去。"""
+        new = subtitle_card(zh_s, en_s)
+        if self.sub is None:
+            self.add(*enter, new)
+        else:
+            out = [FadeOut(self.sub, run_time=0.2)] + ([FadeOut(self.leaving, run_time=0.25)] if self.leaving else [])
+            self.play(*out, FadeIn(new, scale=0.9), *[FadeIn(m) for m in enter], run_time=0.35)
+        self.sub, self.leaving = new, None
+
+    def shiver(self, m, t, amp=0.05):
+        """發抖 t 秒。"""
+        return Rotate(m, amp, rate_func=lambda a: np.sin(a * TAU * round(t * 4)), run_time=t)

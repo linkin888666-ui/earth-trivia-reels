@@ -46,3 +46,4 @@ manim -qh demo_qubit.py QubitDemo   # 1080x1920 正式輸出
 | 2026-12-24 | 為什麼不能比光快？（manim，配樂用 `music.py 52.5 light`） | episodes/2026-12-24-light-speed |
 | 2026-12-25 | 寒流是從哪裡來的？（manim，慢板配樂用 `music.py 52.5 cold`） | episodes/2026-12-25-cold-surge |
 | 2026-12-26 | 為什麼會起雞皮疙瘩？（manim，慢板配樂用 `music.py 52.5 moon`） | episodes/2026-12-26-goosebumps |
+| 2026-12-28 | 摸門把為什麼會被電？（manim，慢板配樂用 `music.py 52.5 cold`） | episodes/2026-12-28-static-shock |

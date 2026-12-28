@@ -1,0 +1,21 @@
+摸門把「啪」一聲，那一下的電壓可能超過一萬伏特！為什麼會這樣？為什麼冬天特別多？用 10 歲小孩也看得懂的方式告訴你！
+Why do doorknobs zap you? That tiny spark can top 10,000 volts! Explained simply.
+
+📌 重點
+・走在地毯上，鞋子和地毯摩擦，電子會搬到你身上越積越多
+・手靠近金屬門把時，電子一口氣跳過去，就是那道小火花。火花要跳 1 公分，大約需要 3 萬伏特
+・空氣潮濕時電子會慢慢溜走，乾燥時就卡在身上，所以乾冷的日子特別容易被電
+・一樣是走過地毯，靜電協會 ESDA 列的典型例子：潮濕時約 1,500 伏特，很乾燥時可達 35,000 伏特
+・電壓很高但電量很少，一瞬間就沒了，所以通常只是痛一下
+・小妙招：握緊鑰匙先碰一下門把，讓火花跳在鑰匙上
+
+🚫 插座的電完全不一樣，會一直來，非常危險。手和鑰匙都絕對不能碰插座！
+
+📚 參考來源
+EOS/ESD Association〈Fundamentals of ESD, Part 1〉（地毯行走的電壓）；阿拉斯加大學地球物理研究所 Alaska Science Forum〈Wintertime Static Jump Start〉（火花距離、濕度、鑰匙妙招）；馬里蘭大學巴爾的摩郡分校 UMBC（乾燥空氣與靜電）；Live Science〈The Shocking Truth Behind Static Electricity〉
+
+⚠️ 影片為簡化說明，電子的大小、數量和動作皆為示意。電子往哪邊跑、電壓多高，會隨鞋子、地毯的材質和濕度改變。
+
+🔤 今日單字：static electricity 靜電
+
+#靜電 #StaticElectricity #冬天 #門把 #電子 #生活科學 #物理 #冷知識 #科普 #science #地球冷知識訓練家

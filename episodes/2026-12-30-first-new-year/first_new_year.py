@@ -140,7 +140,7 @@ class FirstNewYear(EpisodeScene):
         self.play(FadeOut(f), run_time=0.3)
         self.until(5)
         self.say('第一名是太平洋上的\n吉里巴斯聖誕島！', 'First: Kiritimati, in Kiribati')
-        self.lab = {'kir': tag('kir', '聖誕島', RED, (0.75, -0.48))}
+        self.lab = {'kir': tag('kir', '聖誕島', RED, (0.8, -0.62))}
         self.swap_info(info('第 1 名　聖誕島', '比台灣早 6 小時', RED), FadeIn(self.lab['kir'], scale=1.3))
         g = firework(p, 1.0)
         self.play(FadeIn(g, scale=0.2), run_time=0.5)
@@ -188,7 +188,7 @@ class FirstNewYear(EpisodeScene):
         self.remove(self.box)
         self.box = info('最後 1 名　貝克島', '無人島；有人住的最後是美屬薩摩亞', PURPLE)
         self.add(self.box)
-        self.lab['baker'] = self.arrive('baker', '貝克島', PURPLE, (-0.75, 0.5))
+        self.lab['baker'] = self.arrive('baker', '貝克島', PURPLE, (-0.8, 0.58))
         self.until(28.6)
         a, b = geo(*SPOTS['baker']), geo(*SPOTS['kir'])
         ring = Ellipse(width=1.3, height=0.75).set_stroke(RED, 9).move_to((a + b) / 2)

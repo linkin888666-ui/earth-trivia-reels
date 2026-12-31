@@ -1,0 +1,14 @@
+# 製作紀錄：煙火的顏色（2027-01-01）
+- 結構：猜謎破解（三題＋魔王題，計分格逐格亮起）。前三支：王莽（時空海關）、靜電（問題→原理）、跨年（地圖故事）。
+- 緣由：使用者 1/1 00:42「那就做中文版跟英文版我審查」，中文與英文 AI 旁白各一版，僅供審查。
+- 腳本：見 script.py（逐句中英字幕與旁白）。
+- 使用者觀點：待補（影片「我的觀點」段）。收到後以 VIEW="中文|English" 重新渲染。
+- 事實查證（2027-01-01）：
+  - 鍶紅、鋇綠、鈉黃、銅藍：USGS、RSC、臺灣化學教育
+  - 鈉與黃色路燈：RSC Education；鋇與胃部 X 光：RSC Barium；夜光材料含鋁酸鍶：RSC Strontium
+  - 電子受熱躍遷、落回時發光：PBS NOVA、臺灣化學教育
+  - 藍色難做（銅化合物高溫不穩定、不夠熱則暗）：Nautilus、PBS NOVA、Imperial College（ch.ic.ac.uk/local/projects/gondhia/lightcolour.html）
+- 語音（unpack_voices.py 從 npm 套件還原模型，sherpa-onnx 產生）：
+  - 中文 MeloTTS，MIT 授權；中文先轉簡體再合成，發音以字典逐字核對
+  - 英文 Supertonic 3，模型為 OpenRAIL-M，授權方不主張輸出內容的權利；條款要求標明內容由機器產生，所以片尾和說明欄都標 AI 旁白
+- 配樂：music.py moon（原創）。

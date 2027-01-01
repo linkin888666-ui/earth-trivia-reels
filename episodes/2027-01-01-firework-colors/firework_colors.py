@@ -124,6 +124,9 @@ class FireworkColors(EpisodeScene):
         rng = np.random.default_rng(11)
         stars = VGroup(*[Dot([rng.uniform(-4.4, 4.4), rng.uniform(-4, 5), 0], radius=rng.uniform(0.015, 0.045), color=WHITE).set_opacity(0.6) for _ in range(70)])
         self.add(stars); self.bring_to_back(stars); self.bring_to_back(self.mobjects[1])
+        if EN:   # 英文版的中文副標放大，兩種語言都看得清楚
+            t = self.title[-1]
+            t[1].scale_to_fit_height(0.52); t.arrange(DOWN, buff=0.22).move_to(self.title[0])
         self.remove(self.title); self.add(self.title)
         self.intro(); self.quiz(); self.why(); self.boss(); self.finish()
         json.dump({'marks': self.marks, 'total': round(self.renderer.time, 3)}, open(os.path.join(HERE, f'marks_{"en" if EN else "zh"}.json'), 'w'))

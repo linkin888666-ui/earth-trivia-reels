@@ -48,4 +48,4 @@ manim -qh demo_qubit.py QubitDemo   # 1080x1920 正式輸出
 | 2026-12-26 | 為什麼會起雞皮疙瘩？（manim，慢板配樂用 `music.py 52.5 moon`） | episodes/2026-12-26-goosebumps |
 | 2026-12-28 | 摸門把為什麼會被電？（manim，慢板配樂用 `music.py 52.5 cold`） | episodes/2026-12-28-static-shock |
 | 2026-12-30 | 全世界誰最先跨年？（manim，慢板配樂用 `music.py 52.5 moon`；世界地圖 `world.json`） | episodes/2026-12-30-first-new-year |
-| 2027-01-02 | 泡水手指為什麼會皺？（manim，實驗結構，慢板配樂用 `music.py 55 cold`；`VIEW` 填使用者觀點） | episodes/2027-01-02-wrinkly-fingers |
+| 2027-01-02 | 泡水手指為什麼會皺？（manim，實驗結構，慢板配樂用 `music.py 55 cold`；`VLANG=en` 為英文 AI 旁白版，見 `voice.py`） | episodes/2027-01-02-wrinkly-fingers |

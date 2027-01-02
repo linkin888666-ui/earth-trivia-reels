@@ -1,15 +1,29 @@
-"""地球冷知識訓練家：泡澡太久，手指為什麼會皺？（55 秒，無配音）
+"""地球冷知識訓練家：泡澡太久，手指為什麼會皺？（55 秒）
 渲染：cd episodes/2027-01-02-wrinkly-fingers
-      VIEW="中文觀點|English view" manim -qh wrinkly_fingers.py WrinklyFingers
-沒有 VIEW 時輸出審查版：觀點段留空，最上面有「審查版・請勿上傳」。
-配樂：python3 ../../music.py 55 cold
+      VLANG=en manim -qh wrinkly_fingers.py WrinklyFingers   # 英文 AI 旁白版（大字英文、小字中文）
+      VLANG=zh manim -qh wrinkly_fingers.py WrinklyFingers   # 不配音版（大字中文、小字英文）
+旁白：見 voice.py、script.py；配樂：python3 ../../music.py 55 cold
 結構：實驗紀錄（實驗一 → 怪線索 → 原理 → 實驗二 → 重做 → 再測 → 觀點）
 """
 import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'manim_kit'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', 'manim_kit')]
 from trivia_style import *
+import trivia_style as kit
+from script import LINES, LABELS, VIEW_ZH, VIEW_EN
 
-VIEW = os.environ.get('VIEW', '')
+EN = os.environ.get('VLANG', 'zh') == 'en'
+
+
+def zh(s, *a, **k):
+    """英文版把圖上的標籤換成英文。"""
+    return kit.zh(LABELS[s] if EN else s, *a, **k)
+
+
+def pill(s, *a, **k):
+    return kit.pill(LABELS[s] if EN else s, *a, **k)
+
+
 SKIN, CREASE, WATER, SOFT = '#FFD0AE', '#C9804F', '#6FC3FF', '#6E6880'
 SY = STAGE[1]
 
@@ -71,14 +85,16 @@ def lab_tag(s, col=PURPLE):
 
 
 class WrinklyFingers(EpisodeScene):
-    TITLE_ZH = '泡水手指為什麼會皺？'
-    TITLE_EN = 'Why do fingers wrinkle in water?'
+    TITLE_ZH = 'Why do fingers wrinkle?' if EN else '泡水手指為什麼會皺？'
+    TITLE_EN = '泡水手指為什麼會皺？' if EN else 'Why do fingers wrinkle in water?'
     SKY = ('#BFE6F5', '#FFF3DC')
     SPECKLE = 12
 
     def build(self):
-        if not VIEW:
-            self.add(zh('審查版・請勿上傳', 30, RED).move_to(UP * 7.72))
+        self.n = 0
+        if EN:   # 中文副標放大，兩種語言都看得清楚
+            t = self.title[-1]
+            t[1].scale_to_fit_height(0.52); t.arrange(DOWN, buff=0.22).move_to(self.title[0])
         self.s1_hook()
         self.s2_soak()
         self.s3_clue()
@@ -88,6 +104,25 @@ class WrinklyFingers(EpisodeScene):
         self.s7_grip()
         self.s8_view()
         self.s9_end()
+
+    def say(self, zs, es, *enter):
+        """英文版：字幕照旁白原文，英文大字在上，中文小字在下。"""
+        if not EN:
+            return super().say(zs, es, *enter)
+        cap = LINES[self.n][3]; self.n += 1
+        el = VGroup(*[fit(en(l, 44, WHITE), 7.8) for l in cap.split('\n')]).arrange(DOWN, buff=0.1)
+        cl = fit(kit.zh(zs.replace('\n', ''), 34, YELLOW), 7.8)
+        txt = VGroup(el, cl).arrange(DOWN, buff=0.2)
+        box = RoundedRectangle(corner_radius=0.35, width=8.4, height=txt.height + 0.6).set_fill(INK, 0.9).set_stroke(width=0)
+        new = VGroup(box, txt.move_to(box)).move_to(UP * SUB_Y)
+        if new.get_bottom()[1] < -7.25:
+            new.shift(UP * (-7.25 - new.get_bottom()[1]))
+        if self.sub is None:
+            self.add(*enter, new)
+        else:
+            out = [FadeOut(self.sub, run_time=0.2)] + ([FadeOut(self.leaving, run_time=0.25)] if self.leaving else [])
+            self.play(*out, FadeIn(new, scale=0.9), *[FadeIn(m) for m in enter], run_time=0.35)
+        self.sub, self.leaving = new, None
 
     # 1. 0-5.5 鉤子：大手指在水裡變皺
     def s1_hook(self):
@@ -172,7 +207,7 @@ class WrinklyFingers(EpisodeScene):
         sk, vs = always_redraw(skin), always_redraw(vessels)
         wt = water(P(0, 2.7), 9.4, 2.6, 0.5)
         l1 = pill('皮膚', '#D9814A', 36).move_to(P(-3.3, 0.62))
-        l2 = pill('血管', '#B3202F', 36).move_to(P(-3.3, -1.85))
+        l2 = pill('血管', '#B3202F', 36).move_to(P(-3.05, -1.85))
         tag = lab_tag('放大看手指裡面')
         self.say('神經一下令，\n皮膚下的血管就縮小', 'Nerves tell blood vessels to shrink', wt, sk, vs, l1, l2, tag)
         zs = VGroup(*[bolt_icon(P(x, -1.85), 0.75) for x in (-0.9, 1.2, 3.3)])
@@ -274,9 +309,8 @@ class WrinklyFingers(EpisodeScene):
     def s8_view(self):
         m = mascot(1.15).move_to(P(0, -1.5))
         bub = pill('我的觀點', ORANGE, 58).move_to(P(0, 2.4))
-        z, e = VIEW.split('|') if VIEW else ('（等你補一句觀點）', '(Your take goes here)')
         f1, f2 = finger(P(-3.3, -3.2), w=1.1, h=2.9, k=1), finger(P(3.3, -3.2), w=1.1, h=2.9, k=1)
-        self.say(z, e, m, bub, f1, f2)
+        self.say(VIEW_ZH, VIEW_EN, m, bub, f1, f2)
         self.play(Rotate(m, 0.2, rate_func=wiggle), run_time=1.4)
         self.play(f1.animate(rate_func=there_and_back).shift(UP * 0.35), f2.animate(rate_func=there_and_back).shift(UP * 0.35), run_time=1.0)
         self.until(50)
@@ -288,7 +322,7 @@ class WrinklyFingers(EpisodeScene):
         wb, w = dip(P(0, 0.4), 9.4, 3.6)
         a, b = pill('抓得更牢', RED, 46).move_to(P(-2.2, 2.6)), pill('只是副作用', BLUE, 46).move_to(P(2.05, 2.6))
         bg = card(6.0, 0.8, WHITE, 0.25).move_to(P(0, -3.5))
-        d = VGroup(bg, zh('影片為簡化說明', 38, INK).move_to(bg))
+        d = VGroup(bg, fit(zh('影片為簡化說明', 38, INK), 5.5).move_to(bg))
         self.say('科學家還在吵！\n你覺得是哪一個？', 'Better grip or just a side effect?', wb, f, w, a, b, d)
         for p in (a, b, a, b):
             self.play(p.animate(rate_func=there_and_back).scale(1.15), run_time=0.8)
